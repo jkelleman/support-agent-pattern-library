@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.png" alt="Support Agent Pattern Library banner: conversation design patterns for AI customer support" width="100%"></p>
+<p align="center"><img src="assets/card.gif" alt="Conversation patterns for a support agent. Shows how an AI support agent should confirm, recover and hand off, in chat and voice. Animation: Plan, Date, Price and Limit appear one by one before a yellow Yes?" width="100%"></p>
 
 # Support Agent Pattern Library: Conversation Design Patterns for AI Customer Support Agents
 
