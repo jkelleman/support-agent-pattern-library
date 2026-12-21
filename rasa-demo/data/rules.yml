@@ -1,0 +1,158 @@
+version: "3.1"
+
+rules:
+  - rule: Greet
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: Say goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Thanks
+    steps:
+      - intent: thanks
+      - action: utter_welcome
+
+  # clarify-ambiguous-intent
+  - rule: Vague problem gets options
+    steps:
+      - intent: vague_problem
+      - action: action_clarify
+
+  - rule: Low-confidence message gets options
+    steps:
+      - intent: nlu_fallback
+      - action: action_clarify
+
+  - rule: Open option
+    steps:
+      - intent: something_else
+      - action: utter_something_else
+
+  # proactive-known-issue, then context-carryover through the form
+  - rule: Playback problem during a known issue
+    steps:
+      - intent: playback_problem
+      - action: action_check_known_issue
+      - slot_was_set:
+          - known_issue: true
+
+  - rule: Playback problem, no known issue
+    steps:
+      - intent: playback_problem
+      - action: action_check_known_issue
+      - slot_was_set:
+          - known_issue: false
+      - action: troubleshoot_form
+      - active_loop: troubleshoot_form
+
+  - rule: Troubleshooting form done
+    condition:
+      - active_loop: troubleshoot_form
+    steps:
+      - action: troubleshoot_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_troubleshoot_step
+
+  - rule: Device named outside the form
+    steps:
+      - intent: inform_device
+      - action: action_troubleshoot_step
+
+  - rule: Sign-in problem
+    steps:
+      - intent: sign_in_problem
+      - action: action_sign_in_help
+
+  # recover-from-misunderstanding
+  - rule: Correction points to playback
+    steps:
+      - intent: correction
+      - action: action_recover
+      - slot_was_set:
+          - recovery: playback
+      - action: troubleshoot_form
+      - active_loop: troubleshoot_form
+
+  - rule: Correction points to sign-in
+    steps:
+      - intent: correction
+      - action: action_recover
+      - slot_was_set:
+          - recovery: sign_in
+      - action: action_sign_in_help
+
+  - rule: Correction is unclear
+    steps:
+      - intent: correction
+      - action: action_recover
+      - slot_was_set:
+          - recovery: unclear
+
+  - rule: Second correction offers a person
+    steps:
+      - intent: correction
+      - action: action_recover
+      - slot_was_set:
+          - recovery: offer_human
+
+  # confirm-before-action
+  - rule: Plan change is quoted before it happens
+    steps:
+      - intent: change_plan
+      - action: action_quote_plan_change
+
+  - rule: Clear yes
+    steps:
+      - intent: affirm
+      - action: action_resolve_pending
+
+  - rule: Clear no
+    steps:
+      - intent: deny
+      - action: action_decline_pending
+
+  - rule: Hedged reply is restated, never taken as yes
+    steps:
+      - intent: hedge
+      - action: action_restate_pending
+
+  # respectful-cancellation
+  - rule: Cancel request
+    steps:
+      - intent: cancel_membership
+      - action: action_start_cancel
+
+  # verify-before-sensitive-info
+  - rule: Billing details need a code first
+    steps:
+      - intent: billing_details
+      - action: verify_form
+      - active_loop: verify_form
+
+  - rule: Verification done
+    condition:
+      - active_loop: verify_form
+    steps:
+      - action: verify_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_show_billing
+
+  # escalate-to-human, warm-handoff
+  - rule: Asked for a person
+    steps:
+      - intent: request_human
+      - action: action_handoff
+
+  # graceful-no-answer
+  - rule: Out of scope
+    steps:
+      - intent: out_of_scope
+      - action: action_no_answer

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "known-issue",
+    "title": "Lead with a known issue",
+    "turns": [
+      {
+        "who": "member",
+        "text": "the live event keeps buffering"
+      },
+      {
+        "who": "bot",
+        "text": "We're seeing a problem right now that's causing the live event to buffer for some members in the US. Our team is working on it. You don't need to restart anything. If it's still happening in 15 minutes, or if your problem is different, let me know."
+      }
+    ]
+  }
+]

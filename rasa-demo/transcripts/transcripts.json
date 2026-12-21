@@ -1,0 +1,322 @@
+[
+  {
+    "id": "clarify",
+    "title": "Clarify an ambiguous intent",
+    "turns": [
+      {
+        "who": "member",
+        "text": "it's not working"
+      },
+      {
+        "who": "bot",
+        "text": "Sorry about that. Which of these is closest?",
+        "buttons": [
+          "A show won't play or keeps stopping",
+          "I can't sign in",
+          "Something else"
+        ]
+      },
+      {
+        "who": "member",
+        "text": "a show won't play"
+      },
+      {
+        "who": "bot",
+        "text": "What are you watching on, a TV, phone or computer?"
+      },
+      {
+        "who": "member",
+        "text": "roku"
+      },
+      {
+        "who": "bot",
+        "text": "Got it, your Roku. Let's check one thing first: does a different show play?"
+      }
+    ]
+  },
+  {
+    "id": "carryover",
+    "title": "Carry context forward",
+    "turns": [
+      {
+        "who": "member",
+        "text": "the show keeps stopping on my tv"
+      },
+      {
+        "who": "bot",
+        "text": "Got it, your TV. Let's check one thing first: does a different show play?"
+      }
+    ]
+  },
+  {
+    "id": "confirm",
+    "title": "Confirm before a consequential action",
+    "turns": [
+      {
+        "who": "member",
+        "text": "switch to the cheaper plan"
+      },
+      {
+        "who": "bot",
+        "text": "Here's the change: you'll move from Standard to Standard with ads, starting on your next billing date, March 14. Your price drops to $7.99 a month. Downloads will be limited to 15 titles. Want me to make the change?"
+      },
+      {
+        "who": "member",
+        "text": "ok I guess"
+      },
+      {
+        "who": "bot",
+        "text": "No problem. In short: $7.99 a month instead of $17.99, with ads and a 15-title download limit, starting March 14. I'll only change it if you say yes. Want me to go ahead?"
+      },
+      {
+        "who": "member",
+        "text": "yes"
+      },
+      {
+        "who": "bot",
+        "text": "Done. Your plan changes on March 14. Until then, nothing changes. You can switch back anytime in Account > Plan."
+      }
+    ]
+  },
+  {
+    "id": "hedge-twice",
+    "title": "Two hedges count as no",
+    "turns": [
+      {
+        "who": "member",
+        "text": "switch to the cheaper plan"
+      },
+      {
+        "who": "bot",
+        "text": "Here's the change: you'll move from Standard to Standard with ads, starting on your next billing date, March 14. Your price drops to $7.99 a month. Downloads will be limited to 15 titles. Want me to make the change?"
+      },
+      {
+        "who": "member",
+        "text": "hmm"
+      },
+      {
+        "who": "bot",
+        "text": "No problem. In short: $7.99 a month instead of $17.99, with ads and a 15-title download limit, starting March 14. I'll only change it if you say yes. Want me to go ahead?"
+      },
+      {
+        "who": "member",
+        "text": "I'm not sure"
+      },
+      {
+        "who": "bot",
+        "text": "No problem. I'll leave everything as it is for now. You can come back to this anytime."
+      }
+    ]
+  },
+  {
+    "id": "cancel",
+    "title": "Respectful cancellation",
+    "turns": [
+      {
+        "who": "member",
+        "text": "I want to cancel, it's too expensive"
+      },
+      {
+        "who": "bot",
+        "text": "I can help with that. One option first: the plan with ads is $7.99 a month and keeps most of what you watch. Want to switch to that, or go ahead and cancel?"
+      },
+      {
+        "who": "member",
+        "text": "just cancel"
+      },
+      {
+        "who": "bot",
+        "text": "OK. Your membership will end on March 14, and you can keep watching until then. If you come back within 10 months, your profiles and My List will still be here. Should I cancel now?"
+      },
+      {
+        "who": "member",
+        "text": "yes"
+      },
+      {
+        "who": "bot",
+        "text": "Done. Your membership ends on March 14, and you can keep watching until then. To come back, sign in and pick a plan."
+      }
+    ]
+  },
+  {
+    "id": "verify",
+    "title": "Verify before sharing sensitive info",
+    "turns": [
+      {
+        "who": "member",
+        "text": "what card is on file"
+      },
+      {
+        "who": "bot",
+        "text": "To protect your account, I'll send a code to the email on file before showing billing details. Check your inbox and type the 6-digit code here."
+      },
+      {
+        "who": "member",
+        "text": "482913"
+      },
+      {
+        "who": "bot",
+        "text": "Thanks, you're verified. Your last charge was $17.99 on February 14, to the Visa ending in 4417. Your next bill is on March 14."
+      }
+    ]
+  },
+  {
+    "id": "verify-fail",
+    "title": "Verification fails without saying why",
+    "turns": [
+      {
+        "who": "member",
+        "text": "show me my billing details"
+      },
+      {
+        "who": "bot",
+        "text": "To protect your account, I'll send a code to the email on file before showing billing details. Check your inbox and type the 6-digit code here."
+      },
+      {
+        "who": "member",
+        "text": "118204"
+      },
+      {
+        "who": "bot",
+        "text": "That code didn't work, so I can't share billing details yet. You can get back into your account at help.example.com/recover, or I can connect you with our account team. Want me to connect you?"
+      }
+    ]
+  },
+  {
+    "id": "recover",
+    "title": "Recover from a misunderstanding",
+    "turns": [
+      {
+        "who": "member",
+        "text": "I'm having issues"
+      },
+      {
+        "who": "bot",
+        "text": "Sorry about that. Which of these is closest?",
+        "buttons": [
+          "A show won't play or keeps stopping",
+          "I can't sign in",
+          "Something else"
+        ]
+      },
+      {
+        "who": "member",
+        "text": "I can't sign in"
+      },
+      {
+        "who": "bot",
+        "text": "Let's get you back in. I can send a sign-in link to the email on file, so you won't need your password. Want me to send it?"
+      },
+      {
+        "who": "member",
+        "text": "no, I said I CAN sign in. the show just won't load on my roku"
+      },
+      {
+        "who": "bot",
+        "text": "My mistake. You're signed in, but the show won't play on your Roku."
+      },
+      {
+        "who": "bot",
+        "text": "Let's check one thing first: does a different show play?"
+      }
+    ]
+  },
+  {
+    "id": "handoff",
+    "title": "Escalate with a warm handoff",
+    "turns": [
+      {
+        "who": "member",
+        "text": "the video keeps buffering"
+      },
+      {
+        "who": "bot",
+        "text": "What are you watching on, a TV, phone or computer?"
+      },
+      {
+        "who": "member",
+        "text": "roku"
+      },
+      {
+        "who": "bot",
+        "text": "Got it, your Roku. Let's check one thing first: does a different show play?"
+      },
+      {
+        "who": "member",
+        "text": "that's not it, I already restarted the app"
+      },
+      {
+        "who": "bot",
+        "text": "My mistake. The show still won't play on your Roku, even after that."
+      },
+      {
+        "who": "bot",
+        "text": "Let's check your connection next. On your Roku, open Settings > Network and run the connection check. Does it say you're connected?"
+      },
+      {
+        "who": "member",
+        "text": "this is useless"
+      },
+      {
+        "who": "bot",
+        "text": "Sorry, I got that wrong again. Want me to connect you with a person? I'll pass along what you've told me, so you won't have to repeat it."
+      },
+      {
+        "who": "member",
+        "text": "just get me a person"
+      },
+      {
+        "who": "bot",
+        "text": "Sure. I'm connecting you with a support agent now. The wait is about 4 minutes. I'll pass along that the show won't play on your Roku and that you've already restarted the app, so you won't have to repeat it."
+      },
+      {
+        "who": "handoff",
+        "summary": {
+          "intent": "playback",
+          "device": "Roku",
+          "steps_tried": [
+            "restarted the app"
+          ],
+          "agent_attempts": 2,
+          "sentiment": "frustrated",
+          "risk_flags": [],
+          "verbatim_last_message": "this is useless"
+        }
+      }
+    ]
+  },
+  {
+    "id": "noanswer",
+    "title": "Say I don't know gracefully",
+    "turns": [
+      {
+        "who": "member",
+        "text": "will the new season be out in Brazil the same day as the US"
+      },
+      {
+        "who": "bot",
+        "text": "I don't have that information, so I won't guess. The Help Center at help.example.com is the best place to check, or I can connect you with a person. Want me to connect you?"
+      },
+      {
+        "who": "member",
+        "text": "yes"
+      },
+      {
+        "who": "bot",
+        "text": "Sure. I'm connecting you with a support agent now. The wait is about 4 minutes. I'll pass along what you've told me, so you won't have to repeat it."
+      },
+      {
+        "who": "handoff",
+        "summary": {
+          "intent": "other",
+          "device": null,
+          "steps_tried": [],
+          "agent_attempts": 0,
+          "sentiment": "neutral",
+          "risk_flags": [],
+          "verbatim_last_message": "will the new season be out in Brazil the same day as the US"
+        }
+      }
+    ]
+  }
+]
