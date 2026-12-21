@@ -1,12 +1,116 @@
 [
- {"id":"clarify","title":"Clarify an ambiguous intent","turns":["it's not working","a show won't play","roku"]},
- {"id":"carryover","title":"Carry context forward","turns":["the show keeps stopping on my tv"]},
- {"id":"confirm","title":"Confirm before a consequential action","turns":["switch to the cheaper plan","ok I guess","yes"]},
- {"id":"hedge-twice","title":"Two hedges count as no","turns":["switch to the cheaper plan","hmm","I'm not sure"]},
- {"id":"cancel","title":"Respectful cancellation","turns":["I want to cancel, it's too expensive","just cancel","yes"]},
- {"id":"verify","title":"Verify before sharing sensitive info","turns":["what card is on file","482913"]},
- {"id":"verify-fail","title":"Verification fails without saying why","turns":["show me my billing details","118204"]},
- {"id":"recover","title":"Recover from a misunderstanding","turns":["I'm having issues","I can't sign in","no, I said I CAN sign in. the show just won't load on my roku"]},
- {"id":"handoff","title":"Escalate with a warm handoff","turns":["the video keeps buffering","roku","that's not it, I already restarted the app","this is useless","just get me a person"]},
- {"id":"noanswer","title":"Say I don't know gracefully","turns":["will the new season be out in Brazil the same day as the US","yes"]}
+ {
+  "id": "clarify",
+  "title": "Clarify an ambiguous intent",
+  "turns": [
+   "it's not working",
+   "a show won't play",
+   "roku"
+  ]
+ },
+ {
+  "id": "carryover",
+  "title": "Carry context forward",
+  "turns": [
+   "the show keeps stopping on my tv"
+  ]
+ },
+ {
+  "id": "confirm",
+  "title": "Confirm before a consequential action",
+  "turns": [
+   "switch to the cheaper plan",
+   "ok I guess",
+   "yes"
+  ]
+ },
+ {
+  "id": "hedge-twice",
+  "title": "Two hedges count as no",
+  "turns": [
+   "switch to the cheaper plan",
+   "hmm",
+   "I'm not sure"
+  ]
+ },
+ {
+  "id": "cancel",
+  "title": "Respectful cancellation",
+  "turns": [
+   "I want to cancel, it's too expensive",
+   "just cancel",
+   "yes"
+  ]
+ },
+ {
+  "id": "verify",
+  "title": "Verify before sharing sensitive info",
+  "turns": [
+   "what card is on file",
+   "482913"
+  ]
+ },
+ {
+  "id": "verify-fail",
+  "title": "Verification fails without saying why",
+  "turns": [
+   "show me my billing details",
+   "118204"
+  ]
+ },
+ {
+  "id": "recover",
+  "title": "Recover from a misunderstanding",
+  "turns": [
+   "I'm having issues",
+   "I can't sign in",
+   "no, I said I CAN sign in. the show just won't load on my roku"
+  ]
+ },
+ {
+  "id": "handoff",
+  "title": "Escalate with a warm handoff",
+  "turns": [
+   "the video keeps buffering",
+   "roku",
+   "that's not it, I already restarted the app",
+   "this is useless",
+   "just get me a person"
+  ]
+ },
+ {
+  "id": "noanswer",
+  "title": "Say I don't know gracefully",
+  "turns": [
+   "will the new season be out in Brazil the same day as the US",
+   "yes"
+  ]
+ },
+ {
+  "id": "stale-yes",
+  "title": "A yes never confirms an old request",
+  "turns": [
+   "switch to the cheaper plan",
+   "actually the show won't play on my tv",
+   "yes"
+  ]
+ },
+ {
+  "id": "verify-handoff",
+  "title": "Codes stay out of the handoff",
+  "turns": [
+   "what card is on file",
+   "118204",
+   "talk to a human"
+  ]
+ },
+ {
+  "id": "offer-hedge",
+  "title": "Two hedges decline the offer",
+  "turns": [
+   "I want to cancel, it's too expensive",
+   "hmm",
+   "I'm not sure"
+  ]
+ }
 ]

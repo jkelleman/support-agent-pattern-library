@@ -1,4 +1,4 @@
-"""Run the sample conversations against a local Rasa server (rasa run --enable-api) and save transcripts.
+"""Run the sample conversations against a local Rasa server (rasa run --enable-api --credentials credentials.yml) and save transcripts.
 
 Usage: python scripts/capture_transcripts.py scripts/conversations.json transcripts/transcripts.json
 """

@@ -88,6 +88,10 @@ rasa run actions &                         # custom actions on port 5055
 rasa test --stories tests/test_stories.yml # end-to-end tests
 rasa shell                                 # chat with it
 
+# Capture the sample transcripts
+rasa run --enable-api --credentials credentials.yml &
+python scripts/capture_transcripts.py scripts/conversations.json transcripts/transcripts.json
+
 # Simulate a live event outage for the known-issue pattern
 DEMO_KNOWN_ISSUE=1 rasa run actions &
 ```
@@ -95,6 +99,7 @@ DEMO_KNOWN_ISSUE=1 rasa run actions &
 ## Files
 
 ```
+credentials.yml          REST channel for the transcript script
 config.yml               NLU pipeline (DIET, fallback) and policies (rules, memoization, TED)
 domain.yml               intents, entities, slots, forms, responses and actions
 data/nlu.yml             training examples in members' own words

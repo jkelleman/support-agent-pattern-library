@@ -8,7 +8,7 @@ import re
 from typing import Any, Dict, List, Optional, Text
 
 from rasa_sdk import Action, FormValidationAction, Tracker
-from rasa_sdk.events import SlotSet
+from rasa_sdk.events import ActionExecuted, ActiveLoop, SessionStarted, SlotSet
 from rasa_sdk.executor import CollectingDispatcher
 
 from . import mock_services as svc
@@ -64,12 +64,21 @@ def cancel_confirmation() -> tuple[str, List[Dict[Text, Any]]]:
     return text, [SlotSet("pending_action", "cancel"), SlotSet("hedge_count", 0)]
 
 
+SENSITIVE_INTENTS = {"inform_code"}
+DIGITS = re.compile(r"\d{4,}")
+
+
 def last_user_message(tracker: Tracker, skip_latest: bool = True) -> str:
-    texts = [
-        e.get("text")
-        for e in tracker.events
-        if e.get("event") == "user" and e.get("text") and not e["text"].startswith("/")
-    ]
+    """The member's last words for the handoff summary. Verification codes
+    and other long numbers never leave the bot (verify-before-sensitive-info)."""
+    texts = []
+    for e in tracker.events:
+        if e.get("event") != "user" or not e.get("text") or e["text"].startswith("/"):
+            continue
+        intent = (e.get("parse_data") or {}).get("intent", {}).get("name")
+        if intent in SENSITIVE_INTENTS:
+            continue
+        texts.append(DIGITS.sub("[redacted]", e["text"]))
     if skip_latest and len(texts) > 1:
         return texts[-2]
     return texts[-1] if texts else ""
@@ -118,7 +127,16 @@ def handoff(dispatcher: CollectingDispatcher, tracker: Tracker) -> List[Dict[Tex
         "verbatim_last_message": last,
     }
     dispatcher.utter_message(json_message={"handoff_summary": summary})
-    return [SlotSet("pending_action", None), SlotSet("hedge_count", 0)]
+    # A transfer ends automated collection: close any open form.
+    return [
+        SlotSet("pending_action", None),
+        SlotSet("hedge_count", 0),
+        ActiveLoop(None),
+        SlotSet("requested_slot", None),
+    ]
+
+
+CLEAR_PENDING = [SlotSet("pending_action", None), SlotSet("hedge_count", 0)]
 
 
 class ActionClarify(Action):
@@ -139,7 +157,7 @@ class ActionClarify(Action):
             else "Let me try once more. Which of these is closest? You can also tell me in a few words."
         )
         dispatcher.utter_message(text=text, buttons=CLARIFY_BUTTONS)
-        return [SlotSet("clarify_count", count)]
+        return [SlotSet("clarify_count", count)] + CLEAR_PENDING
 
 
 class ActionCheckKnownIssue(Action):
@@ -149,8 +167,8 @@ class ActionCheckKnownIssue(Action):
         return "action_check_known_issue"
 
     def run(self, dispatcher, tracker, domain):
-        events = [SlotSet("issue", "playback"), SlotSet("clarify_count", 0)]
-        message = svc.known_issue()
+        events = [SlotSet("issue", "playback"), SlotSet("clarify_count", 0)] + CLEAR_PENDING
+        message = svc.known_issue(tracker.latest_message.get("text") or "")
         if message:
             dispatcher.utter_message(text=message)
             return events + [SlotSet("known_issue", True)]
@@ -181,7 +199,7 @@ class ActionTroubleshootStep(Action):
         else:
             text = f"{lead}Let's check one thing first: does a different show play?"
         dispatcher.utter_message(text=text)
-        return [SlotSet("issue", "playback"), SlotSet("steps_tried", steps)]
+        return [SlotSet("issue", "playback"), SlotSet("steps_tried", steps)] + CLEAR_PENDING
 
 
 class ActionRecover(Action):
@@ -194,7 +212,7 @@ class ActionRecover(Action):
     def run(self, dispatcher, tracker, domain):
         count = int(tracker.get_slot("correction_count") or 0) + 1
         text = (tracker.latest_message.get("text") or "").lower()
-        events: List[Dict[Text, Any]] = [SlotSet("correction_count", count)]
+        events: List[Dict[Text, Any]] = [SlotSet("correction_count", count)] + CLEAR_PENDING
 
         if "already" in text and "restart" in text:
             steps = list(tracker.get_slot("steps_tried") or [])
@@ -363,6 +381,15 @@ class ActionRestatePending(Action):
     def run(self, dispatcher, tracker, domain):
         pending = tracker.get_slot("pending_action")
         count = int(tracker.get_slot("hedge_count") or 0) + 1
+        if pending == "switch_to_ads":
+            if count >= 2:
+                text, events = cancel_confirmation()
+                dispatcher.utter_message(text=text)
+                return events
+            dispatcher.utter_message(
+                text="No problem. Would you like the plan with ads, or should I go ahead with cancelling?"
+            )
+            return [SlotSet("hedge_count", count)]
         if pending in ("change_plan", "cancel") and count >= 2:
             dispatcher.utter_message(
                 text="No problem. I'll leave everything as it is for now. You can come back to this anytime."
@@ -410,7 +437,7 @@ class ActionShowBilling(Action):
         return "action_show_billing"
 
     def run(self, dispatcher, tracker, domain):
-        events = [SlotSet("issue", "billing"), SlotSet("verification_code", None)]
+        events = [SlotSet("issue", "billing"), SlotSet("verification_code", None)] + CLEAR_PENDING
         if tracker.get_slot("verified"):
             acct = svc.ACCOUNT
             dispatcher.utter_message(
@@ -452,4 +479,21 @@ class ActionNoAnswer(Action):
                 "a person. Want me to connect you?"
             )
         )
-        return [SlotSet("pending_action", "handoff")]
+        return [SlotSet("pending_action", "handoff"), SlotSet("issue", "other"), SlotSet("hedge_count", 0)]
+
+
+class ActionSessionStart(Action):
+    """context-carryover across sessions keeps what the member told us, but a
+    confirmation never outlives the session it was asked in."""
+
+    def name(self) -> Text:
+        return "action_session_start"
+
+    def run(self, dispatcher, tracker, domain):
+        events: List[Dict[Text, Any]] = [SessionStarted()]
+        keep = {"device", "issue", "steps_tried"}
+        for name, value in tracker.current_slot_values().items():
+            if name in keep and value is not None:
+                events.append(SlotSet(name, value))
+        events.append(ActionExecuted("action_listen"))
+        return events

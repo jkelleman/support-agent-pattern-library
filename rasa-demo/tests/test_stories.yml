@@ -116,3 +116,18 @@ stories:
           yes
         intent: affirm
       - action: action_resolve_pending
+
+  - story: respectful-cancellation, two hedges decline the offer
+    steps:
+      - user: |
+          I want to cancel, it's [too expensive](cancel_reason:price)
+        intent: cancel_membership
+      - action: action_start_cancel
+      - user: |
+          hmm
+        intent: hedge
+      - action: action_restate_pending
+      - user: |
+          I'm not sure
+        intent: hedge
+      - action: action_restate_pending

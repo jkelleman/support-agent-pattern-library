@@ -33,12 +33,14 @@ HANDOFF_WAIT_MINUTES = {"support": 4, "billing": 3, "account": 6}
 VERIFICATION_CODE = "482913"
 
 
-def known_issue() -> str | None:
-    """Return a member-facing outage message when one is active.
+def known_issue(member_text: str = "") -> str | None:
+    """Return a member-facing outage message when an active incident matches
+    what the member described. Other playback problems go to troubleshooting.
 
     Set DEMO_KNOWN_ISSUE=1 to simulate a live event outage.
     """
-    if os.environ.get("DEMO_KNOWN_ISSUE") == "1":
+    affected = "live" in member_text.lower()
+    if os.environ.get("DEMO_KNOWN_ISSUE") == "1" and affected:
         return (
             "We're seeing a problem right now that's causing the live event to "
             "buffer for some members in the US. Our team is working on it. You "

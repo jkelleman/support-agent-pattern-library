@@ -158,7 +158,10 @@ actions:
   - action_no_answer
   - action_sign_in_help
   - validate_verify_form
+  - action_session_start
 
 session_config:
   session_expiration_time: 60
+  # action_session_start carries device, issue and steps tried, and drops
+  # any pending confirmation.
   carry_over_slots_to_new_session: true
