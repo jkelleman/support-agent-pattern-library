@@ -1,0 +1,340 @@
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - hi
+      - hello
+      - hey
+      - hey there
+      - good morning
+      - hi, I need some help
+      - hello support
+      - hiya
+      - yo
+      - hi there
+      - good evening
+      - hello, quick question
+
+  - intent: goodbye
+    examples: |
+      - bye
+      - goodbye
+      - that's all
+      - see you
+      - I'm done
+      - nothing else, bye
+      - ok bye
+      - talk later
+      - that is everything
+      - thanks bye
+      - I have to go
+
+  - intent: thanks
+    examples: |
+      - thanks
+      - thank you
+      - thanks, that worked
+      - great, thank you
+      - that fixed it, thanks
+      - perfect, thanks
+      - appreciate it
+      - thank you so much
+      - cool thanks
+      - that helps, thanks
+      - ty
+
+  - intent: affirm
+    examples: |
+      - yes
+      - yes please
+      - yep
+      - yeah
+      - sure
+      - do it
+      - go ahead
+      - yes, make the change
+      - yes cancel it
+      - correct
+      - please send it
+      - that one
+      - switch to that
+      - yes do it
+      - sure thing
+      - ok yes
+      - absolutely
+      - yes, that works
+      - sounds good, go ahead
+      - yep send it
+      - yes please connect me
+
+  - intent: deny
+    examples: |
+      - no
+      - nope
+      - no thanks
+      - don't
+      - not now
+      - leave it as is
+      - no, keep my plan
+      - never mind
+      - no don't
+      - no I changed my mind
+      - nah
+      - not right now
+      - no, leave my plan
+      - please don't cancel
+
+  # confirm-before-action: hedged replies are their own intent, so they can
+  # never be read as a yes.
+  - intent: hedge
+    examples: |
+      - ok I guess
+      - hmm
+      - I'm not sure
+      - maybe
+      - I guess so
+      - um
+      - wait what does that mean
+      - not sure about that
+      - ok i guess so
+      - umm not sure
+      - maybe later
+      - I don't know
+      - hmm let me think
+      - wait, what changes
+
+  # clarify-ambiguous-intent
+  - intent: vague_problem
+    examples: |
+      - it's not working
+      - its broken
+      - something is wrong
+      - nothing works
+      - I have a problem
+      - help it's not working
+      - it stopped working
+      - I'm having issues
+      - having trouble
+      - it doesn't work
+      - something's off
+      - I need help with a problem
+      - there's an issue
+      - it's broken again
+      - not working at all
+
+  - intent: playback_problem
+    examples: |
+      - a show won't play
+      - my show won't play
+      - the show won't load
+      - video keeps buffering
+      - it keeps stopping
+      - the stream keeps freezing
+      - movie won't start
+      - playback error
+      - the live event keeps buffering
+      - shows won't play on my [roku](device)
+      - the show keeps stopping on my [tv](device)
+      - video won't load on my [phone](device)
+      - streaming is choppy on my [laptop](device)
+      - the movie keeps buffering
+      - episode won't start
+      - I get a spinning wheel
+      - video freezes halfway
+      - the picture keeps stopping
+      - can't watch anything, it won't play
+      - the live event won't load
+      - my show stopped playing on the [xbox](device:game console)
+
+  - intent: sign_in_problem
+    examples: |
+      - I can't sign in
+      - I cant log in
+      - login isn't working
+      - it won't let me sign in
+      - I forgot my password
+      - locked out of my account
+      - sign in keeps failing
+      - my password isn't working
+      - I can't get into my account
+      - it says my password is wrong
+      - can't log into my account
+      - sign in error
+
+  - intent: something_else
+    examples: |
+      - something else
+      - none of those
+      - neither
+      - it's something different
+      - other
+      - none of these
+      - it's not either of those
+      - a different problem
+      - none
+
+  - intent: inform_device
+    examples: |
+      - [roku](device)
+      - on my [Roku](device)
+      - [tv](device)
+      - my [smart tv](device:tv)
+      - the [living room tv](device:tv)
+      - [phone](device)
+      - my [iphone](device:phone)
+      - an [android](device:phone)
+      - [computer](device)
+      - [laptop](device:computer)
+      - on my [mac](device:computer)
+      - [xbox](device:game console)
+      - [playstation](device:game console)
+      - I'm watching on my [roku](device)
+      - it's on the [tv](device)
+      - on the [television](device:tv)
+      - my [android](device:phone) phone
+      - the [playstation](device:game console)
+      - [laptop](device:computer)
+      - my [roku](device) stick
+
+  # recover-from-misunderstanding
+  - intent: correction
+    examples: |
+      - that's not what I said
+      - no, I said I CAN sign in
+      - I can sign in, the show just won't load
+      - you're not listening
+      - that's wrong
+      - I already did that
+      - no that's not it, the show won't play
+      - I didn't say that
+      - not what I asked
+      - this is useless, the video won't play
+      - no, that's not my problem
+      - you misunderstood
+      - that is not what I meant
+      - I told you already
+      - wrong, the video won't play
+      - I already restarted it
+      - no I said it won't load
+
+  - intent: change_plan
+    examples: |
+      - change my plan
+      - switch to the cheaper plan
+      - I want the plan with ads
+      - downgrade my plan
+      - move me to standard with ads
+      - can I get a cheaper plan
+      - switch plans
+      - I want a cheaper option
+      - change to the ads plan
+      - lower my plan
+      - can I switch plans
+      - I want to pay less each month
+
+  # respectful-cancellation
+  - intent: cancel_membership
+    examples: |
+      - cancel my membership
+      - I want to cancel
+      - just cancel
+      - cancel it
+      - I want to cancel, it's [too expensive](cancel_reason:price)
+      - cancel my account, [it costs too much](cancel_reason:price)
+      - I want to cancel because [nothing to watch](cancel_reason:content)
+      - cancel please, [the price went up](cancel_reason:price)
+      - end my subscription
+      - stop my membership
+      - I want to quit
+      - close my membership
+      - cancel everything
+      - I'd like to cancel my plan
+      - cancel, [it's too pricey](cancel_reason:price)
+
+  # verify-before-sensitive-info
+  - intent: billing_details
+    examples: |
+      - show me my billing details
+      - what card is on file
+      - when was I last charged
+      - how much was my last bill
+      - billing history
+      - what payment method do I have
+      - what did you charge me
+      - show my payment details
+      - which card do you have
+      - when is my next bill
+      - billing info please
+
+  - intent: inform_code
+    examples: |
+      - [482913](code)
+      - the code is [118204](code)
+      - [550193](code)
+      - here it is [771045](code)
+      - code [902615](code)
+
+  # escalate-to-human
+  - intent: request_human
+    examples: |
+      - get me a person
+      - just get me a person
+      - talk to a human
+      - I want an agent
+      - connect me to someone
+      - real person please
+      - can I talk to someone
+      - representative
+      - let me talk to an agent
+      - transfer me to a human
+      - I need a real person
+      - agent please
+      - speak to customer service
+      - can a person help me
+
+  # graceful-no-answer
+  - intent: out_of_scope
+    examples: |
+      - will the new season be out in Brazil the same day as the US
+      - what's the release date for season 3 in Japan
+      - why was my account locked
+      - can you recommend a pizza place
+      - what's the weather
+      - who wins the game tonight
+      - what's the capital of France
+      - when does season 4 come out in Germany
+      - tell me a joke
+      - who is the best actor
+      - is the show coming to Canada
+
+  - synonym: tv
+    examples: |
+      - smart tv
+      - living room tv
+      - television
+  - synonym: phone
+    examples: |
+      - iphone
+      - android
+  - synonym: computer
+    examples: |
+      - laptop
+      - mac
+  - synonym: game console
+    examples: |
+      - xbox
+      - playstation
+  - synonym: price
+    examples: |
+      - too expensive
+      - it's too pricey
+      - it costs too much
+      - the price went up
+  - synonym: content
+    examples: |
+      - nothing to watch
+
+  - regex: code
+    examples: |
+      - \b\d{6}\b

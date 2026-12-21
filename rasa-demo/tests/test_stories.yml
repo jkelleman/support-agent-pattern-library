@@ -1,0 +1,133 @@
+version: "3.1"
+
+# One end-to-end test per pattern. `rasa test` checks both what the NLU model
+# understood and which action the bot took next.
+
+stories:
+  - story: clarify-ambiguous-intent, then context-carryover
+    steps:
+      - user: |
+          it's not working
+        intent: vague_problem
+      - action: action_clarify
+      - user: |
+          the show won't load
+        intent: playback_problem
+      - action: action_check_known_issue
+      - slot_was_set:
+          - known_issue: false
+      - action: troubleshoot_form
+      - active_loop: troubleshoot_form
+      - user: |
+          [roku](device)
+        intent: inform_device
+      - action: troubleshoot_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_troubleshoot_step
+
+  - story: context-carryover skips a question already answered
+    steps:
+      - user: |
+          shows won't play on my [roku](device)
+        intent: playback_problem
+      - action: action_check_known_issue
+      - slot_was_set:
+          - known_issue: false
+      - action: troubleshoot_form
+      - active_loop: troubleshoot_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_troubleshoot_step
+
+  - story: confirm-before-action, a hedge is never a yes
+    steps:
+      - user: |
+          switch to the cheaper plan
+        intent: change_plan
+      - action: action_quote_plan_change
+      - user: |
+          ok I guess
+        intent: hedge
+      - action: action_restate_pending
+      - user: |
+          yes
+        intent: affirm
+      - action: action_resolve_pending
+
+  - story: respectful-cancellation, one offer then out
+    steps:
+      - user: |
+          I want to cancel, it's [too expensive](cancel_reason:price)
+        intent: cancel_membership
+      - action: action_start_cancel
+      - user: |
+          just cancel
+        intent: cancel_membership
+      - action: action_start_cancel
+      - user: |
+          yes
+        intent: affirm
+      - action: action_resolve_pending
+
+  - story: verify-before-sensitive-info
+    steps:
+      - user: |
+          what card is on file
+        intent: billing_details
+      - action: verify_form
+      - active_loop: verify_form
+      - user: |
+          [482913](code)
+        intent: inform_code
+      - action: verify_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_show_billing
+
+  - story: recover-from-misunderstanding
+    steps:
+      - user: |
+          I can sign in, the show just won't load
+        intent: correction
+      - action: action_recover
+      - slot_was_set:
+          - recovery: playback
+      - action: troubleshoot_form
+      - active_loop: troubleshoot_form
+
+  - story: escalate-to-human with a warm handoff
+    steps:
+      - user: |
+          just get me a person
+        intent: request_human
+      - action: action_handoff
+
+  - story: graceful-no-answer
+    steps:
+      - user: |
+          will the new season be out in Brazil the same day as the US
+        intent: out_of_scope
+      - action: action_no_answer
+      - user: |
+          yes
+        intent: affirm
+      - action: action_resolve_pending
+
+  - story: respectful-cancellation, two hedges decline the offer
+    steps:
+      - user: |
+          I want to cancel, it's [too expensive](cancel_reason:price)
+        intent: cancel_membership
+      - action: action_start_cancel
+      - user: |
+          hmm
+        intent: hedge
+      - action: action_restate_pending
+      - user: |
+          I'm not sure
+        intent: hedge
+      - action: action_restate_pending

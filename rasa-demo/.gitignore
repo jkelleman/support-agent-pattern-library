@@ -1,0 +1,5 @@
+models/
+results/
+.rasa/
+.venv/
+__pycache__/

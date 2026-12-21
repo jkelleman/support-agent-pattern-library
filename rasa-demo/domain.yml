@@ -1,0 +1,167 @@
+version: "3.1"
+
+# Support agent built from the pattern library. Each pattern id from
+# patterns.yaml is named in a comment where it shows up.
+
+intents:
+  - greet
+  - goodbye
+  - thanks
+  - affirm
+  - deny
+  - hedge                 # "ok I guess", "hmm": never treated as yes (confirm-before-action)
+  - vague_problem         # "it's not working" (clarify-ambiguous-intent)
+  - playback_problem
+  - sign_in_problem
+  - something_else
+  - inform_device
+  - correction            # "that's not what I said" (recover-from-misunderstanding)
+  - change_plan
+  - cancel_membership
+  - billing_details       # needs verification first (verify-before-sensitive-info)
+  - inform_code
+  - request_human         # (escalate-to-human, warm-handoff)
+  - out_of_scope          # (graceful-no-answer)
+
+entities:
+  - device
+  - cancel_reason
+  - code
+
+slots:
+  # context-carryover: device is filled from any message that names one,
+  # so the bot never asks for it twice.
+  device:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: device
+  cancel_reason:
+    type: categorical
+    values: [price, content, other]
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: cancel_reason
+  verification_code:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: code
+        conditions:
+          - active_loop: verify_form
+  issue:
+    type: categorical
+    values: [playback, sign_in, plan_change, cancellation, billing, other]
+    influence_conversation: false
+    mappings:
+      - type: custom
+  # recover-from-misunderstanding: which path the correction pointed to
+  recovery:
+    type: categorical
+    values: [playback, sign_in, unclear, offer_human]
+    influence_conversation: true
+    mappings:
+      - type: custom
+  steps_tried:
+    type: list
+    influence_conversation: false
+    mappings:
+      - type: custom
+  pending_action:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+  hedge_count:
+    type: float
+    initial_value: 0
+    influence_conversation: false
+    mappings:
+      - type: custom
+  clarify_count:
+    type: float
+    initial_value: 0
+    influence_conversation: false
+    mappings:
+      - type: custom
+  correction_count:
+    type: float
+    initial_value: 0
+    influence_conversation: false
+    mappings:
+      - type: custom
+  offer_made:
+    type: bool
+    initial_value: false
+    influence_conversation: false
+    mappings:
+      - type: custom
+  verified:
+    type: bool
+    initial_value: false
+    influence_conversation: false
+    mappings:
+      - type: custom
+  known_issue:
+    type: bool
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+forms:
+  troubleshoot_form:
+    required_slots:
+      - device
+  verify_form:
+    required_slots:
+      - verification_code
+
+responses:
+  utter_greet:
+    - text: "Hi. What can I help with today?"
+
+  utter_goodbye:
+    - text: "Thanks for stopping by. Enjoy your show."
+
+  utter_welcome:
+    - text: "Glad that helped."
+
+  utter_ask_device:
+    - text: "What are you watching on, a TV, phone or computer?"
+
+  # verify-before-sensitive-info: say why in one clause, ask for the lightest
+  # check, never ask for passwords or card numbers.
+  utter_ask_verification_code:
+    - text: "To protect your account, I'll send a code to the email on file before showing billing details. Check your inbox and type the 6-digit code here."
+
+  utter_sign_in_help:
+    - text: "Let's get you back in. I can send a sign-in link to the email on file, so you won't need your password. Want me to send it?"
+
+  utter_something_else:
+    - text: "Sure. Tell me what's happening in a few words."
+
+actions:
+  - action_clarify
+  - action_check_known_issue
+  - action_troubleshoot_step
+  - action_recover
+  - action_quote_plan_change
+  - action_start_cancel
+  - action_resolve_pending
+  - action_decline_pending
+  - action_restate_pending
+  - action_show_billing
+  - action_handoff
+  - action_no_answer
+  - action_sign_in_help
+  - validate_verify_form
+  - action_session_start
+
+session_config:
+  session_expiration_time: 60
+  # action_session_start carries device, issue and steps tried, and drops
+  # any pending confirmation.
+  carry_over_slots_to_new_session: true
